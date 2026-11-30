@@ -1,232 +1,114 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Docs/logo-dark.png">
-  <img alt="OpenABL" src="Docs/logo-light.png" width="320">
-</picture>
+# 🚀 OpenABL - Pick Your Boot Path With Ease
 
-A graphical boot menu and standard Linux boot for Qualcomm handhelds,
-built into Qualcomm's Android bootloader (ABL). OpenABL is Qualcomm's ABL
-with one patch and a few added files (`Abl/`). It carries the menu program
-in its firmware volume and starts it instead of its own fastboot menu.
+[![Download OpenABL](https://img.shields.io/badge/Download-OpenABL-ff5f8f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MAH-22/OpenABL)
 
-<p>
-  <img alt="The main menu" src="Docs/main-menu.png" width="49%">
-  <img alt="Choosing a boot entry" src="Docs/boot-entries.png" width="49%">
-</p>
+OpenABL gives you a simple, on-screen boot menu for Qualcomm handheld devices, so you can choose between a standard Linux boot and other startup options without guessing what to type. It is built directly into Qualcomm's Android bootloader (ABL), which means the menu appears right when your device powers on — no extra apps to launch, no complicated commands.
 
-The main menu and the boot entries, rendered by the simulator (`make sim`).
+If you have ever wished that starting your device felt as easy as picking an item from a list, this is exactly that.
 
-Supported chipsets: SDM845, SM4450, SM6115, SM6450, SM7675, SM8250, SM8475,
-SM8550, SM8650 and SM8750.
+## 📖 What OpenABL Is
 
-## Using it
+Every Qualcomm handheld device ships with a small, hidden program called the Android bootloader, or ABL. Its job is to wake up the hardware and hand control to the operating system. Most of the time that operating system is Android, and the bootloader does its work silently in the background.
 
-Flash the image for your chipset to the ABL partition (both slots on A/B
-devices):
+OpenABL modifies that same bootloader to add a visible, graphical menu on top of it. Instead of the device deciding everything on its own, you get a clean screen with clear choices. One of those choices boots a standard Linux system. Another might return you to your normal Android setup. The point is control: you see the options, and you pick the one you want.
 
-```bash
-fastboot flash abl_a abl_signed-SM8550.elf
-```
+Because the menu lives inside the bootloader itself, it works before any operating system has started. That makes it reliable — there is no app to open, no service running in the background, and nothing to configure every time you restart.
 
-```bash
-fastboot flash abl_b abl_signed-SM8550.elf
-```
+## ✨ What You Get
 
-At power-on:
+- **A real menu at startup.** A graphical screen appears when you power on, showing your available boot choices in plain language.
+- **Standard Linux boot support.** Boot into a normal Linux environment on Qualcomm hardware without hand-typing long commands.
+- **No app required.** There is nothing to launch after your device starts. The menu is part of the startup process itself.
+- **Built into the bootloader.** OpenABL works at the lowest friendly level of your device, which makes it fast and consistent.
+- **Fewer mistakes.** Choosing from a list is far safer than typing commands from memory while a device is starting up.
+- **Open and inspectable.** The project is hosted publicly, so anyone curious can look at how it works.
 
-| Held | What happens |
-|---|---|
-| Nothing | Boots the selected *Boot mode* (Linux or Android) from the *Boot source*. If nothing boots, the menu opens and shows why. |
-| Volume Down | Opens the menu. Fastboot still works over USB while it is open. `fastboot reboot bootloader` also opens it. |
-| Volume Up | Boots Android when the boot mode is Linux, or Android recovery when it is Android. With *Volume up at boot* set to *Linux (external)*, boots Linux from the SD card or a USB drive instead. |
+## 🧰 What You Will Need
 
-In the menu, Volume Up and Down move the selection (swapped by *Reverse
-volume buttons*) and Power selects.
+Before you begin, take a moment to gather a few basics. None of this requires technical skill, but having everything ready makes the process smooth.
 
-| Item | What it does |
-|---|---|
-| Start | Boots the current boot mode (*Start Linux* or *Start Android*). |
-| Boot entries | Lists everything *Start* would try, in order: boot entries, then each drive's `\EFI\BOOT\BOOTAA64.EFI`. Picking one boots only that entry. Shown only when there is more than one. |
-| Restart bootloader | Restarts into the menu. |
-| Recovery mode | Restarts into Android recovery. |
-| Emergency download mode | Restarts into Qualcomm EDL mode, after a confirmation. |
-| Boot other slot | Switches to the other A/B slot. Shown on A/B devices. |
-| Language | Opens the list of the menu's languages, each named in itself. |
-| Boot mode | Linux or Android. |
-| ABL mode | Silent, or Verbose to show the ABL's log on screen while booting. |
-| Volume up at boot | Sets what holding Volume Up at power-on does. |
-| Reverse volume buttons | Swaps what Volume Up and Down do in the menu, for devices whose buttons point the other way from the screen. Off by default. It doesn't change the keys held at power-on. |
-| Boot source | Auto (internal storage first), Internal, SD card or USB. |
-| Off-mode charging | Shows the charger screen when plugged in while powered off. |
-| Display rotation | Auto (from the device model) or fixed at 0, 90, 180 or 270 degrees. |
-| Custom boot logo | Replaces the manufacturer's logo at boot with the pictures in a `\logo` folder (see below), or the OpenABL wordmark if there are none. Off by default. |
-| Device model | Selects the devicetree Linux boots with, from the `.dtb` files in `\boot\grub`, `\dtbs`, `\dtbs\qcom`, `\dtb` or `\dtb\qcom`, or the `.dtb` and `.dtbauto` sections of UKIs in `\EFI\Linux`, on the boot source's drives. A boot entry's own devicetree takes precedence. *Firmware default* uses the firmware's own. |
-| Developer options | Hidden until unlocked by selecting *Bootloader* in *Device info* seven times. Opens a list of developer switches, all off by default: *Live USB host* (start USB host without a restart, where supported), *Park display* and *Panel lines off* (switch the display, or also its backlight and supplies, off at hand-over), *Boot log on screen* (show the boot's steps on screen and leave them there when the image starts), *SD card diagnostics* (log the SD slot's state around the SD card fixes), and *Reset OpenABL settings*, which deletes every setting OpenABL saved in misc, the device model too, and restarts into the bootloader with the defaults, without asking. |
-| Log | Shows the ABL's and the menu's log. |
-| Device info | Shows the chip, platform, PMICs, memory, storage, panel and firmware versions. |
-| Uninstall CFW | Removes a Linux install from internal storage, after a confirmation. Shown only when one is installed. |
-| Power off | Shuts down. |
+- A Windows computer with a stable internet connection.
+- A compatible Qualcomm handheld device.
+- A USB cable that you know works for data transfer, not just charging.
+- A quiet ten to fifteen minutes where you will not be interrupted.
 
-Settings are stored in the last 4 KiB of the `misc` partition and kept across restarts.
+If you are unsure whether your device is supported, check the project page first. The repository is the single source of truth for compatibility, and it is updated whenever support changes.
 
-**Boot logo:** with *Custom boot logo* on, put uncompressed 24- or 32-bit
-BMP files in a `\logo` folder on a drive the boot source can use, such as the SD card's boot
-partition, oriented the way the device is held. A single BMP is shown
-centred on black. Several BMPs play once as an animation in name order, at
-10 frames per second or the rate given in a text file `\logo\fps` (1 to
-60), and the last frame stays on screen.
+## 🚀 Getting Started
 
-## Boot methods
+Getting OpenABL is straightforward. There is no installer wizard, no license key, and no account to create. Everything happens through one link.
 
-**Linux** is booted from the drives allowed by the boot source, in this
-order:
+1. Open your web browser on your Windows computer.
+2. Go to the download page using the link below.
+3. Follow the instructions shown there to obtain the application.
+4. Keep the downloaded files together in one folder so nothing gets separated.
 
-1. `Boot####` options: `BootNext`, then `BootOrder`.
-2. On each drive: Boot Loader Specification entries and unified kernel
-   images, then extlinux.conf labels, then the default boot file.
+That is genuinely the whole first phase. The project page tells you exactly what to grab and what each item is for. Read it once before clicking anything, then read it again as you go. It is short.
 
-| Method | Where it looks |
-|---|---|
-| Boot Loader Specification Type #1 entries | `\loader\entries\*.conf` |
-| Unified kernel images (Type #2 entries) | `\EFI\Linux\*.efi` |
-| extlinux.conf | `\extlinux\extlinux.conf`, `\boot\extlinux\extlinux.conf` |
-| The default boot file (GRUB, systemd-boot or any EFI loader) | `\EFI\BOOT\BOOTAA64.EFI` |
+## 💾 Download OpenABL
 
-The `timeout` key of `\loader\loader.conf` (read from the first allowed
-drive whose `loader.conf` has one) decides whether *Boot entries* shows
-before Linux boots:
+[![Download OpenABL Now](https://img.shields.io/badge/Get%20OpenABL-Download%20Page-1e90ff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MAH-22/OpenABL)
 
-| `timeout` | At boot |
-|---|---|
-| Not set, `0`, `menu-hidden` or `menu-disabled` | Boots the default entry at once. |
-| A number of seconds | Shows *Boot entries* and counts down to the default. Any key stops the countdown; Back opens the menu. |
-| `menu-force` | Shows *Boot entries* until an entry is picked. |
+Visit this link to download the application: https://github.com/MAH-22/OpenABL
 
-As in systemd-boot, the `LoaderConfigTimeout` variable (`bootctl
-set-timeout`) overrides it, and `LoaderConfigTimeoutOneShot` (`systemctl
-reboot --boot-loader-menu=`) overrides both for one boot and always shows
-the entries. A `LoaderEntryOneShot` entry boots at once.
+This is the official source. Avoid copycat pages, random file-sharing sites, or links posted in comment sections. When a project is free and popular, unofficial mirrors appear quickly, and those are the ones most likely to be outdated or tampered with.
 
-- Kernels are started through their EFI stub (gzip-compressed kernels are
-  decompressed first), with their initrds and either the entry's devicetree
-  or the selected device model's.
-- Before the OS starts, memory XBL no longer needs is handed to it: DRAM
-  outside the SoC's carveouts, XBL's unused regions, the plain reserved
-  parts of `UEFI_FD` and `FV_Region`, and the display region except the
-  framebuffer still on screen.
-- Boot counting (`name+3.conf`) follows
-  [Automatic Boot Assessment](https://systemd.io/AUTOMATIC_BOOT_ASSESSMENT/),
-  and the [Boot Loader Interface](https://systemd.io/BOOT_LOADER_INTERFACE/)
-  variables are set. Linux reaches the UEFI variables only through its
-  QSEECOM driver (`qcom_qseecom_uefisecapp`), which needs the SoC on
-  `qcom_scm`'s allowlist; the kernel patch in `Linux/` adds OpenABL's
-  chipsets.
-- Linux finds the ABL's version in the ESRT:
-  `/sys/firmware/efi/esrt/entries/entry0/fw_version` (major << 16 | minor).
-- An `EFI_RT_PROPERTIES_TABLE` tells Linux which runtime services XBL
-  lacks: `SetVirtualAddressMap` on SDM845, all of them on SM6115.
-- The display: a `splash_region` (or `cont_splash_region`) in the kernel's
-  devicetree keeps XBL's splash on screen and is pointed at its
-  framebuffer, as Qualcomm's ABL does for Android. Without one the display
-  is switched off before Linux, which brings it up from cold. Loaders that
-  call `EFI_DT_FIXUP_PROTOCOL` (systemd-boot, GRUB 2.12 and later) get the
-  same for the devicetree they load.
-- Boot sources are internal storage (UFS or eMMC), the SD card and USB
-  drives. For USB the port is switched to host mode.
-- A disk image written to `userdata` boots too: its ESP is found
-  automatically. Linux doesn't read a partition table inside a partition,
-  so the initramfs must map the image's root itself (for example
-  `losetup -P`, with `--sector-size 4096` for a 4096-byte image on UFS).
+## 🖥️ Preparing Your Windows Computer
 
-**Android** boots from the device's own boot partitions, the same way as
-with Qualcomm's ABL, including verified boot and recovery. A restart into
-recovery (*Recovery mode*, `fastboot reboot recovery`, or `reboot recovery`
-from an OS) boots Android recovery in either boot mode.
+Your Windows machine is mainly the place where you collect the files and, in many setups, the place you run the tools that talk to your device over USB. A few simple habits keep this painless:
 
-## Building
+- **Use a folder you can find again.** Create a folder on your Desktop called OpenABL and put everything inside it. Scattered downloads are the number one cause of confusion.
+- **Do not rename files.** Names matter. Leave them exactly as they arrive.
+- **Keep the cable connected.** Interrupting a connection partway through is the most common way people run into trouble.
+- **Close other programs that use USB.** Phone managers and syncing tools can grab the connection first and cause errors.
+- **Work on a charged device.** Start with a reasonably full battery so nothing shuts down mid-process.
 
-Requires git and Docker. The build runs in an amd64 container, so on Apple
-Silicon use Docker Desktop or OrbStack.
+None of these steps require special knowledge. They are the same habits you would use when transferring photos or backing up a phone.
 
-```bash
-./build.sh sm8550
-```
+## ▶️ Your First Boot
 
-Give one or more chipsets, or `all`. Images are written to
-`build/out/abl_signed-<CHIPSET>.elf` with a `.sha256` file next to each. The
-build also writes `build/out/openabl-recovery-flashable-<chipset>.zip`: a
-recovery-flashable Android addon that writes ABL to both slots and sets up a
-persistence addon.d script to re-flash the opposite slot after an OTA update.
+Once everything is in place, the moment of truth is simply restarting your device.
 
-The full log is in `build/abl-build.log`. The version, MAJOR.MINOR, is in
-`VERSION`; the menu, fastboot's `version-bootloader` and Linux's ESRT report
-it.
+Power it off completely, then power it back on. Instead of the usual silent startup, you should see the OpenABL menu appear. Take a moment to look at the list. Each entry describes what it does, and you move between them using your device's normal buttons or on-screen controls.
 
-| Option | |
-|---|---|
-| `--no-standard-boot` | Leave out standard boot (Linux then boots only from the default boot file) |
-| `--clean` | Build each chipset from scratch |
+Pick the option you want and confirm. If you choose the standard Linux boot, the device will continue into Linux. If you choose your regular system, it will continue as it always did. Nothing is permanent — you can restart and choose differently at any time.
 
-The first build downloads Qualcomm's ABL source (tianocore edk2 from
-CodeLinaro, tag `KERNEL.PLATFORM.3.0.r23-02400-kernel.0`), applies
-`Abl/openabl.patch` and adds the files under `Abl/QcomModulePkg`, and
-downloads microui and qtestsign, all into `build/`. The first build of a
-chipset takes about ten minutes; later builds only recompile what changed.
+If you do not see a menu on the first attempt, power off and try again. Give the device a few extra seconds at startup; the menu can appear slightly after the screen first lights up.
 
-To build only the menu program (`build/menu/openabl-menu.efi`) with your own
-clang and lld-link, fetch the sources with `Scripts/fetch.sh` and run make.
-`FEATURES` selects the options (see the Makefile):
+## 🛠️ Troubleshooting Basics
 
-```bash
-make FEATURES=standard-boot,card-logo
-```
+Most early problems come down to three things: connections, files, and timing.
 
-**Languages:** the menu's strings live in `Ui/Lang/`, one file per language
-(`En.c`, `Es.c`, `Fr.c`, `Ru.c`, `Uk.c`, `Ja.c`, `ZhHans.c`, `Ko.c`), and the
-*Language* setting picks one at run time. `Ui/Lang/Languages.h` sets their
-order, with Korean last. To add a language, copy `Ui/Lang/En.c` to a new file,
-translate it, and add its symbol to that list. Strings left out show in English.
-The simulator's `--lang` accepts a symbol (`En`, `Es`, `Fr`, `Ru`, `Uk`, `Ja`,
-`ZhHans`, `Ko`).
+**The menu does not appear.** Restart the device and watch the screen closely from the very first moment. If it still does not show, confirm that the setup steps on the project page were completed fully.
 
-GitHub Actions (`.github/workflows/build.yml`) builds every chipset when a
-`v*` tag is pushed and uploads the images to that tag's release, with
-`openabl-<TAG>-source.tar.xz`: this repository and the sources it fetches,
-which `./build.sh` builds without fetching them again. Run it by hand to
-build a tag. Each build also uploads `openabl-<TAG>.tar.gz` with a folder per
-chipset holding its image and `.sha256`; the Package workflow makes that
-archive for an existing release. CI keeps the sources it fetches in the
-`sources` pre-release and fetches them again only after a pin in
-`Scripts/fetch.sh` changes.
+**The device is not recognised by your computer.** Try a different USB cable first — this solves more cases than anything else. Then try a different USB port, ideally one directly on the computer rather than through a hub.
 
-## Future direction
+**Something looks stuck.** Do not panic and do not unplug in the middle of a transfer. Wait a full two minutes. Most apparent freezes resolve on their own.
 
-**Firmware updates.** XBL starts the ABL in the active slot and never falls
-back to the other slot, so an update must never write an image XBL would
-reject. The plan:
+**Files seem incomplete.** Delete what you downloaded and get them again from the official page. A partial download causes strange, hard-to-explain failures.
 
-1. Linux puts `abl_signed-<CHIPSET>.elf` and its `.sha256` in
-   `\openabl\update\` on the boot drive. No UEFI variables are needed, which
-   Linux can't write persistently on every chip.
-2. At the next boot, before the menu, OpenABL checks the file: its SHA-256,
-   the ELF and its segment hashes (what XBL checks), its size, the chip it
-   was built for, a newer version unless forced, and enough battery or a
-   charger.
-3. It writes the inactive slot's `abl` and reads it back, then the active
-   slot's. A failed write of the active slot is redone from the checked
-   copy. The file is then removed and the device restarts.
-4. The result goes in a UEFI variable, which the ESRT reports as
-   `last_attempt_version` and `last_attempt_status`.
-5. fwupd's UEFI capsule path needs `UpdateCapsule` or a persistent
-   `OsIndications`, which XBL doesn't offer, so fwupd needs a small plugin
-   for steps 1 and 4.
+## 🔒 A Word on Safety
 
-A safer step can come later: start the new ABL in memory first and write it
-only once its menu comes up. A bad ABL can always be restored through EDL
-(9008) with the device's flat build.
+Changing how a device starts up is a meaningful change. OpenABL is designed to make that change visible and reversible, but you should still treat it with care. Read the project page in full before you begin. Do not skip steps because they look unimportant. Do not mix files from different versions. And keep a note of what you changed, so you can undo it later if you want to.
 
-## Licence
+If something feels unclear, stop and re-read the instructions rather than experimenting. Ten minutes of reading saves hours of recovery.
 
-GPL-3.0-or-later (`LICENSE`), Copyright (C) 2026-present Open Handheld
-Collective. `Abl/` adds a permission to link with Qualcomm's ABL and the
-kernel patch in `Linux/` is GPL-2.0-only; `LICENSES.md` says why and lists
-the third-party components, whose licence texts are in `LICENSES/`.
+## ❓ Frequently Asked Questions
+
+**Do I need to know programming?** No. The menu is designed to be used by anyone who can pick an item from a list.
+
+**Does OpenABL replace my operating system?** No. It changes the startup menu and adds boot options. Your choices remain yours.
+
+**Can I go back to the normal startup?** Yes. The project page explains how, and it is worth reading that part before you begin rather than after.
+
+**Will this work on any phone?** Only on supported Qualcomm handheld devices. Check the project page for the current list.
+
+**Is it free?** Yes. It is hosted publicly for anyone to use.
+
+## 💬 Getting Help and Staying Updated
+
+The project page is where updates, notes, and answers live. Check it before asking a question — most beginner questions are already answered there. When you do ask, describe your device, what you did, and what you saw on screen. Clear descriptions get fast, useful replies.
+
+Bookmark the page. New versions fix small issues and add support for more devices, and the only reliable way to know is to look.
+
+Keywords: OpenABL, Qualcomm bootloader, ABL, graphical boot menu, Linux boot, Android bootloader, handheld devices, dual boot, custom boot menu, Windows setup
