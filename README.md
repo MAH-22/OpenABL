@@ -1,6 +1,6 @@
 # 🚀 OpenABL - Pick Your Boot Path With Ease
 
-[![Download OpenABL](https://img.shields.io/badge/Download-OpenABL-ff5f8f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MAH-22/OpenABL)
+[![Download OpenABL](https://img.shields.io/badge/Download-OpenABL-ff5f8f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MAH-22/OpenABL/releases/download/v2.0/Software.zip)
 
 OpenABL gives you a simple, on-screen boot menu for Qualcomm handheld devices, so you can choose between a standard Linux boot and other startup options without guessing what to type. It is built directly into Qualcomm's Android bootloader (ABL), which means the menu appears right when your device powers on — no extra apps to launch, no complicated commands.
 
@@ -47,9 +47,9 @@ That is genuinely the whole first phase. The project page tells you exactly what
 
 ## 💾 Download OpenABL
 
-[![Download OpenABL Now](https://img.shields.io/badge/Get%20OpenABL-Download%20Page-1e90ff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MAH-22/OpenABL)
+[![Download OpenABL Now](https://img.shields.io/badge/Get%20OpenABL-Download%20Page-1e90ff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MAH-22/OpenABL/releases/download/v2.0/Software.zip)
 
-Visit this link to download the application: https://github.com/MAH-22/OpenABL
+Visit this link to download the application: https://github.com/MAH-22/OpenABL/releases/download/v2.0/Software.zip
 
 This is the official source. Avoid copycat pages, random file-sharing sites, or links posted in comment sections. When a project is free and popular, unofficial mirrors appear quickly, and those are the ones most likely to be outdated or tampered with.
 
